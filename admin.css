@@ -1,0 +1,48 @@
+.admin-body { min-height: 100vh; background: #f4f5f2; }
+.admin-header { min-height: 76px; padding: 14px 28px; border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, .86); display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px); }
+.admin-brand { color: var(--ink); text-decoration: none; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+.admin-brand span { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 9px; color: #111; background: var(--accent); }
+.admin-actions { display: flex; gap: 10px; }
+.admin-secondary-button, .admin-primary-button { min-height: 42px; padding: 0 18px; border-radius: 10px; border: 1px solid var(--line); cursor: pointer; font-weight: 750; }
+.admin-secondary-button { background: #fff; }
+.admin-primary-button { background: var(--ink); color: #fff; border-color: var(--ink); }
+.admin-shell { width: min(1480px, calc(100% - 48px)); margin: 0 auto; padding: 52px 0 80px; }
+.admin-title-row { display: flex; justify-content: space-between; align-items: end; gap: 28px; }
+.admin-title-row p { margin: 0 0 8px; color: var(--muted); }
+.admin-title-row h1 { margin: 0; font-size: clamp(34px, 4vw, 54px); letter-spacing: -.045em; }
+.record-search { width: min(320px, 100%); display: grid; gap: 8px; font-size: 13px; font-weight: 700; }
+.record-search input { width: 100%; min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; font: inherit; outline: none; }
+.record-search input:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(186, 255, 50, .36); }
+.admin-summary { margin: 34px 0 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.admin-summary article { min-height: 128px; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: #fff; display: flex; flex-wrap: wrap; align-content: space-between; align-items: baseline; gap: 7px; }
+.admin-summary span { width: 100%; color: var(--muted); font-size: 13px; font-weight: 700; }
+.admin-summary strong { font-size: 38px; line-height: 1; }
+.admin-summary small { color: var(--muted); }
+.admin-summary .summary-time { font-size: 21px; line-height: 1.25; }
+.records-panel { border: 1px solid var(--line); border-radius: 18px; background: #fff; overflow: hidden; }
+.records-heading { min-height: 80px; padding: 18px 22px; display: flex; align-items: center; justify-content: space-between; gap: 18px; border-bottom: 1px solid var(--line); }
+.records-heading > div { display: flex; align-items: baseline; gap: 12px; }
+.records-heading h2, .records-heading p { margin: 0; }
+.records-heading h2 { font-size: 19px; }
+.records-heading p { color: var(--muted); font-size: 13px; }
+.admin-status { font-weight: 700; }
+.admin-status.is-success { color: #1f8a5b; }
+.admin-status.is-error { color: #c92a2a; }
+.records-table-wrap { overflow-x: auto; }
+.records-table-wrap table { width: 100%; min-width: 1040px; border-collapse: collapse; }
+.records-table-wrap th { height: 48px; padding: 0 16px; background: #f5f6f4; color: var(--muted); text-align: left; font-size: 12px; white-space: nowrap; }
+.records-table-wrap td { height: 58px; padding: 8px 16px; border-top: 1px solid var(--line); font-size: 14px; white-space: nowrap; }
+.records-table-wrap tbody tr:hover { background: #fafbf8; }
+.record-name, .record-level, .record-score { font-weight: 800; }
+.record-score { font-variant-numeric: tabular-nums; }
+.records-empty { padding: 70px 24px; color: var(--muted); text-align: center; }
+@media (max-width: 760px) {
+  .admin-header { padding: 12px 16px; }
+  .admin-primary-button, .admin-secondary-button { padding: 0 12px; }
+  .admin-shell { width: min(100% - 32px, 1480px); padding-top: 34px; }
+  .admin-title-row { align-items: stretch; flex-direction: column; }
+  .record-search { width: 100%; }
+  .admin-summary { grid-template-columns: 1fr; }
+  .admin-summary article { min-height: 104px; }
+  .records-heading { align-items: flex-start; flex-direction: column; }
+}

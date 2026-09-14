@@ -1,0 +1,26 @@
+[Unit]
+Description=OneX AI Capability Assessment
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/evaluation.onex.plus/current
+ExecStartPre=/usr/bin/test -f /var/www/evaluation.onex.plus/current/server.py
+ExecStart=/usr/bin/python3 /var/www/evaluation.onex.plus/current/server.py --host 127.0.0.1 --port 8791 --db /var/lib/ai-assessment/assessment.db
+Restart=on-failure
+RestartSec=3
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=-/etc/ai-assessment.env
+UMask=0027
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/ai-assessment
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

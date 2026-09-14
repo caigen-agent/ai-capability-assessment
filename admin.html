@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>测评记录后台</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+  <header class="admin-header">
+    <a class="admin-brand" href="/" aria-label="返回测评首页"><span>AI</span>测评后台</a>
+    <div class="admin-actions">
+      <button class="admin-secondary-button" id="refreshButton">刷新</button>
+      <button class="admin-primary-button" id="exportButton">导出 CSV</button>
+      <button class="admin-secondary-button" id="logoutButton">退出登录</button>
+    </div>
+  </header>
+
+  <main class="admin-shell">
+    <div class="admin-title-row">
+      <div>
+        <p>本地数据</p>
+        <h1>用户测评记录</h1>
+      </div>
+      <label class="record-search">
+        <span>搜索姓名</span>
+        <input id="searchInput" type="search" placeholder="输入姓名筛选">
+      </label>
+    </div>
+
+    <section class="admin-summary" aria-label="测评数据概览">
+      <article><span>完成测评</span><strong id="totalValue">0</strong><small>人次</small></article>
+      <article><span>平均综合分</span><strong id="averageValue">—</strong><small>/ 10</small></article>
+      <article><span>最近完成</span><strong class="summary-time" id="latestValue">暂无记录</strong></article>
+    </section>
+
+    <section class="records-panel">
+      <div class="records-heading">
+        <div><h2>全部记录</h2><p id="recordCount">共 0 条</p></div>
+        <p class="admin-status" id="adminStatus" role="status">正在加载…</p>
+      </div>
+      <div class="records-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>姓名</th><th>完成时间</th><th>最终等级</th><th>综合分</th>
+              <th>可控力</th><th>应用广度</th><th>协作形态</th><th>主导角色</th>
+            </tr>
+          </thead>
+          <tbody id="recordsBody"></tbody>
+        </table>
+        <div class="records-empty" id="recordsEmpty" hidden>还没有用户完成测评。</div>
+      </div>
+    </section>
+  </main>
+  <script defer src="admin.js?v=20260904-2"></script>
+</body>
+</html>

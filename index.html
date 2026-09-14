@@ -1,41 +1,99 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="用 24 道真实行为题，测出你的 AI 能力等级和四维能力结构。"
-    />
-    <meta name="theme-color" content="#f1f3ef" />
-    <title>AI 能力等级测评</title>
-    <link rel="stylesheet" href="./styles.css?v=2" />
-  </head>
-  <body>
-    <div class="ambient ambient-one" aria-hidden="true"></div>
-    <div class="ambient ambient-two" aria-hidden="true"></div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="用 24 道真实行为题，测出你的 AI 能力等级与四维画像。">
+  <title>AI 能力等级测评</title>
+  <link rel="stylesheet" href="styles.css?v=20260914-2">
+</head>
+<body>
+  <header class="site-header">
+    <button class="brand" id="homeButton" aria-label="返回首页">
+      <span class="brand-mark">AI</span><span>AI 能力测评</span>
+    </button>
+    <button class="theme-toggle" id="themeToggle" aria-label="切换深浅主题">
+      <span class="theme-dot"></span><span id="themeLabel">深色</span>
+    </button>
+  </header>
 
-    <header class="site-header">
-      <a class="brand" href="#" data-action="home" aria-label="返回测评首页">
-        <span class="brand-mark" aria-hidden="true">
-          <span></span><span></span><span></span><span></span>
-        </span>
-        <span>AI 能力测评</span>
-      </a>
-      <button class="theme-toggle" type="button" data-action="theme" aria-label="切换深浅模式">
-        <span class="theme-icon" aria-hidden="true"></span>
-        <span class="theme-label">深色</span>
-      </button>
-    </header>
+  <div class="name-modal-backdrop" id="nameModal">
+    <section class="name-modal" role="dialog" aria-modal="true" aria-labelledby="nameModalTitle" aria-describedby="nameModalDescription">
+      <button class="modal-close-button" id="nameModalClose" type="button" aria-label="关闭弹窗">×</button>
+      <h1 id="nameModalTitle">先留下你的名字</h1>
+      <p id="nameModalDescription">用于区分测评记录。完成后，姓名与测评结果会保存在本地后台。</p>
+      <label for="participantName">姓名</label>
+      <input id="participantName" type="text" maxlength="50" autocomplete="name" placeholder="请输入你的姓名">
+      <p class="name-error" id="nameError" role="alert"></p>
+      <button class="modal-start-button" id="nameStartButton" disabled>开始测评 <span aria-hidden="true">→</span></button>
+    </section>
+  </div>
 
-    <main id="app" tabindex="-1"></main>
+  <main>
+    <section class="screen home-screen is-active" id="homeScreen" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="kicker">24 道真实行为题</p>
+        <h1 id="heroTitle">你会用 AI，还是只会<span class="highlight">问 AI?</span></h1>
+        <p class="hero-description">请按最近 30 天的真实行为作答。测出 0–10 级 AI 能力、四维优势与下一步行动。</p>
+        <div class="hero-actions">
+          <button class="primary-button" id="startButton">开始测评 <span class="arrow-icon" aria-hidden="true">→</span></button>
+          <span class="duration">约 4–6 分钟 · 选项随机排列</span>
+        </div>
+      </div>
+      <div class="capability-grid" aria-label="四项测评维度">
+        <article class="capability-card card-a"><span class="card-index">01</span><h2>把 AI 说明白</h2><p>讲清需求，核实结果，让 AI 稳定交付</p><span class="ring"></span></article>
+        <article class="capability-card card-b"><span class="card-index">02</span><h2>把 AI 用开</h2><p>把 AI 用进更多真实工作和生活场景</p><span class="ring"></span></article>
+        <article class="capability-card card-c"><span class="card-index">03</span><h2>让 AI 真动手</h2><p>从聊天问答走向文件、工具和自动执行</p><span class="ring"></span></article>
+        <article class="capability-card card-d"><span class="card-index">04</span><h2>带着 AI 做成事</h2><p>定目标、做验收，把经验沉淀成系统</p><span class="ring"></span></article>
+      </div>
+    </section>
 
-    <footer class="site-footer">
-      <p>这是一份成长型自测，不是职业资格认证。</p>
-      <p>基于最近 30 天的真实行为作答。</p>
-    </footer>
+    <section class="screen quiz-screen" id="quizScreen" aria-live="polite">
+      <div class="quiz-topline"><span id="dimensionLabel">最近 30 天真实行为</span><span><strong id="questionNumber">01</strong> / 24</span></div>
+      <div class="progress-track"><span id="progressBar"></span></div>
+      <div class="quiz-layout">
+        <div class="question-panel">
+          <p class="scene-label">请选择最接近你实际做法的一项</p>
+          <h1 id="questionText"></h1>
+          <p class="keyboard-tip">按数字键 1–5 也可以快速选择</p>
+        </div>
+        <div class="options-panel" id="optionsPanel"></div>
+      </div>
+      <div class="quiz-footer">
+        <button class="text-button" id="prevButton">← 上一题</button>
+        <span id="answeredCount">已完成 0 / 24</span>
+        <button class="next-button" id="nextButton" disabled>下一题 →</button>
+      </div>
+    </section>
 
-    <div class="toast" role="status" aria-live="polite"></div>
-    <script src="./app.js?v=2"></script>
-  </body>
+    <section class="screen result-screen" id="resultScreen" aria-labelledby="resultTitle">
+      <div class="result-heading">
+        <p class="kicker" id="resultKicker">你的 AI 能力画像</p>
+        <h1 id="resultTitle">Lv.0 旁观者</h1>
+        <div class="result-meta">
+          <div class="score-summary" id="scoreSummary" aria-label="综合分 0.0，满分 10 分">
+            <span>综合分</span><strong id="scoreValue">0.0</strong><small>/ 10</small>
+          </div>
+          <span class="level-basis">由四维得分综合评定</span>
+        </div>
+        <p id="resultDescription"></p>
+        <p class="save-status" id="saveStatus" role="status"></p>
+      </div>
+      <div class="result-content">
+        <div class="dimension-results" id="dimensionResults"></div>
+        <aside class="insight-card">
+          <span class="insight-label">你的下一步</span>
+          <h2 id="focusTitle"></h2>
+          <p id="focusText"></p>
+          <div class="result-actions">
+            <button class="primary-button compact" id="copyButton">复制结果 <span class="arrow-icon">↗</span></button>
+            <button class="text-button" id="retryButton">重新测评</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <script defer src="assessment.js?v=20260914-2"></script>
+  <script defer src="app.js?v=20260914-2"></script>
+</body>
 </html>

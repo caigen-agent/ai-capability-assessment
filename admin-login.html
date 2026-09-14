@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>登录测评后台</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="admin-login.css">
+</head>
+<body class="login-body">
+  <main class="login-shell">
+    <a class="login-brand" href="/" aria-label="返回测评首页">
+      <span>AI</span><strong>AI 能力测评</strong>
+    </a>
+
+    <section class="login-panel" aria-labelledby="loginTitle">
+      <p class="login-kicker">管理后台</p>
+      <h1 id="loginTitle">输入管理密码</h1>
+      <p class="login-description">登录后可查看、搜索和导出全部用户测评记录。</p>
+
+      <form id="loginForm" novalidate>
+        <label for="adminPassword">密码</label>
+        <div class="password-field">
+          <input id="adminPassword" name="password" type="password" autocomplete="current-password" required autofocus placeholder="请输入管理密码">
+          <button id="togglePassword" type="button" aria-label="显示密码">显示</button>
+        </div>
+        <p class="login-error" id="loginError" role="alert"></p>
+        <button class="login-submit" id="loginSubmit" type="submit">进入后台 <span aria-hidden="true">→</span></button>
+      </form>
+    </section>
+
+    <p class="login-note">仅限管理员访问 · 会话将在 8 小时后自动失效</p>
+  </main>
+  <script defer src="admin-login.js?v=20260904-1"></script>
+</body>
+</html>
